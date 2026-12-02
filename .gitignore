@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+skenain.db
+uploads/
+.DS_Store
+.vscode/
