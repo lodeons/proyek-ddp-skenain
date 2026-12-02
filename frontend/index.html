@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>skenain — Personal Style, Decoded</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/base_auth_quiz.css" />
+  <link rel="stylesheet" href="/static/css/space_wardrobe.css" />
+  <link rel="stylesheet" href="/static/css/outfits_detail.css" />
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand-wordmark" onclick="Skenain.navigate('discover')">skenain</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <button class="nav-link" data-nav="discover" onclick="Skenain.navigate('discover')">Discover</button>
+        <button class="nav-link" data-nav="how" onclick="Skenain.scrollToProcess()">How it works</button>
+        <button class="nav-link" data-nav="outfits" onclick="Skenain.navigate('outfits')">My outfits</button>
+      </nav>
+      <div class="header-actions" id="header-actions"></div>
+    </div>
+  </header>
+
+  <main id="app-root">
+    <section id="view-discover"></section>
+    <section id="view-quiz" class="hidden"></section>
+    <section id="view-outfits" class="hidden"></section>
+    <section id="view-detail" class="hidden"></section>
+    <section id="view-space" class="hidden"></section>
+  </main>
+
+  <div id="modal-root"></div>
+
+  <div id="toast-root" class="toast hidden" role="status" aria-live="polite">
+    <p class="toast-title" id="toast-title"></p>
+    <p class="toast-sub" id="toast-sub"></p>
+  </div>
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/svg_studio.js"></script>
+  <script src="/static/js/auth_quiz.js"></script>
+  <script src="/static/js/wardrobe_space.js"></script>
+  <script src="/static/js/outfits_view.js"></script>
+  <script>
+    window.addEventListener("DOMContentLoaded", () => Skenain.init());
+  </script>
+</body>
+</html>
