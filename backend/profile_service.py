@@ -57,8 +57,8 @@ class StyleProfilePayload(BaseModel):
     body_shape: Optional[str] = "Pear"
     occasion: str = "Casual"
     preferred_styles: List[str] = ["Minimal"]
-    budget_range: str = "$100-$200"
-    budget_custom: Optional[int] = 200
+    budget_range: str = "Rp 1.500.000 - Rp 3.000.000"
+    budget_custom: Optional[int] = 3000000
     location: Optional[str] = "Jakarta, Indonesia"
     temperature: str = "Warm"
     weather_condition: str = "Sunny"
@@ -75,8 +75,8 @@ def serialize_profile(row_dict: dict) -> dict:
         "body_shape": row_dict.get("body_shape") or "",
         "occasion": row_dict.get("occasion", "Casual"),
         "preferred_styles": styles,
-        "budget_range": row_dict.get("budget_range", "$100-$200"),
-        "budget_custom": row_dict.get("budget_custom", 200),
+        "budget_range": row_dict.get("budget_range", "Rp 1.500.000 - Rp 3.000.000"),
+        "budget_custom": row_dict.get("budget_custom", 3000000),
         "location": row_dict.get("location") or "Jakarta, Indonesia",
         "temperature": row_dict.get("temperature", "Warm"),
         "weather_condition": row_dict.get("weather_condition", "Sunny"),
