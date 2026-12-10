@@ -5,7 +5,6 @@
     color: "All",
     sort: "newest",
     openMenuId: null,
-    
     modalStep: 1,
     editingId: null,
     draftFile: null,
@@ -147,12 +146,7 @@
             <div>
               <label class="field-label">Outfit budget</label>
               <select class="select" id="sp-budget">
-                    ${[
-                        "Under Rp 500.000",
-                        "Rp 500.000 - Rp 1.500.000",
-                        "Rp 1.500.000 - Rp 3.000.000",
-                        "Above Rp 3.000.000"
-                    ].map((v) => `<option ${p.budget_range === v ? "selected" : ""}>${v}</option>`).join("")}
+                ${["Under Rp 1.500.000", "Rp 1.500.000 - Rp 3.000.000", "Rp 3.000.000 - Rp 5.000.000", "Rp 5.000.000+"].map((v) => `<option ${p.budget_range === v ? "selected" : ""}>${v}</option>`).join("")}
               </select>
             </div>
             <div>
@@ -192,7 +186,7 @@
                   <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid var(--border-hairline);">
                     <div>
                       <div style="font-weight:600;font-size:13.5px;">${o.title}</div>
-                      <div style="font-size:12px;color:var(--ink-muted);">${o.style} · ${o.occasion} / Est. $${o.full_est_total}</div>
+                      <div style="font-size:12px;color:var(--ink-muted);">${o.style} · ${o.occasion} / Est. ${App.formatRupiah(o.full_est_total)}</div>
                     </div>
                     <button class="btn btn-outline btn-sm" onclick="Skenain.openSavedDetail(${o.id})">View outfit</button>
                   </div>
@@ -329,8 +323,6 @@
     WARDROBE_STATE.openMenuId = WARDROBE_STATE.openMenuId === id ? null : id;
     App.renderSpace();
   };
-
-
   App.openAddItemModal = function (editId = null) {
     WARDROBE_STATE.openMenuId = null;
     WARDROBE_STATE.modalStep = editId ? 2 : 1;
